@@ -701,19 +701,47 @@
       showToast("Please enter your name and project details first.");
       return null;
     }
-    return {
-      name,
-      service,
+    const whatsappText = [
+      "Hello Noor Fatima,",
+      "",
+      "I came across your portfolio and would like to discuss a potential project with you.",
+      "",
+      `*Client Name:* ${name}`,
+      `*Service Required:* ${service}`,
+      "*Project Brief:*",
       details,
-      text: `Assalam-o-Alaikum Noor Fatima,\n\nMy name is ${name}. I would like to inquire about: ${service}.\n\nProject Details:\n${details}\n\nSent via NF Design Hub Portfolio`,
-    };
+      "",
+      "Looking forward to hearing about your availability and next steps.",
+      "",
+      "Best regards,",
+      name,
+    ].join("\n");
+
+    const emailText = [
+      "Dear Noor Fatima,",
+      "",
+      "I hope this message finds you well. I reviewed your portfolio and would like to inquire about collaborating on a project.",
+      "",
+      `Client Name: ${name}`,
+      `Service Required: ${service}`,
+      "",
+      "Project Brief:",
+      details,
+      "",
+      "Please let me know your availability, estimated timeline, and next steps.",
+      "",
+      "Best regards,",
+      name,
+    ].join("\n");
+
+    return { name, service, details, whatsappText, emailText };
   }
 
   el.inquiryForm?.addEventListener("submit", (e) => {
     e.preventDefault();
     const payload = buildInquiryPayload();
     if (!payload) return;
-    const url = `https://wa.me/${profile.whatsappNumber}?text=${encodeURIComponent(payload.text)}`;
+    const url = `https://wa.me/${profile.whatsappNumber}?text=${encodeURIComponent(payload.whatsappText)}`;
     window.open(url, "_blank", "noopener,noreferrer");
     showToast("Opening WhatsApp with your project brief...");
   });
@@ -721,8 +749,8 @@
   el.sendViaEmailBtn?.addEventListener("click", () => {
     const payload = buildInquiryPayload();
     if (!payload) return;
-    const subject = `Design Inquiry: ${payload.service} — ${payload.name}`;
-    const mailto = `mailto:${profile.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(payload.text)}`;
+    const subject = `Project Inquiry: ${payload.service} — ${payload.name}`;
+    const mailto = `mailto:${profile.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(payload.emailText)}`;
     window.location.href = mailto;
     showToast("Opening your email app...");
   });
